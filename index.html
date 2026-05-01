@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carga Segura de Archivos</title>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Carga Segura de Archivos</h1>
+        <p class="subtitle">Validacion del lado del cliente</p>
+
+        <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" />
+            <p>Arrastra un archivo o <span>haz clic para seleccionar</span></p>
+            <p style="margin-top:6px; font-size:0.75rem;">Permitidos: PDF, PNG, JPG, DOCX, TXT — max 5 MB</p>
+        </div>
+
+        <div class="file-info" id="fileInfo"></div>
+
+        <p class="section-label">Verificaciones de seguridad</p>
+        <div class="checks" id="checks">
+            <div class="check" id="chk-ext">
+                <div class="dot"></div> Extension permitida
+            </div>
+            <div class="check" id="chk-mime">
+                <div class="dot"></div> Tipo MIME valido
+            </div>
+            <div class="check" id="chk-size">
+                <div class="dot"></div> Tamano maximo (5 MB)
+            </div>
+            <div class="check" id="chk-magic">
+                <div class="dot"></div> Firma del archivo
+            </div>
+            <div class="check" id="chk-name">
+                <div class="dot"></div> Nombre seguro
+            </div>
+            <div class="check" id="chk-double">
+                <div class="dot"></div> Sin doble extension
+            </div>
+            <div class="check" id="chk-null">
+                <div class="dot"></div> Sin null bytes
+            </div>
+            <div class="check" id="chk-script">
+                <div class="dot"></div> Sin contenido script
+            </div>
+        </div>
+
+        <div class="result" id="result"></div>
+        <button id="uploadBtn" disabled>Validar y subir archivo</button>
+        <div class="log" id="log"></div>
+    </div>
+
+    <script src="index.js">
+    </script>
+</body>
+
+</html>

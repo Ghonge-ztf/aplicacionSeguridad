@@ -1,0 +1,256 @@
+ *,
+ *::before,
+ *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ body {
+     font-family: 'Segoe UI', sans-serif;
+     background: #111827;
+     color: #d1d5db;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 20px;
+ }
+
+ .card {
+     background: #1f2937;
+     border-radius: 12px;
+     padding: 32px;
+     max-width: 620px;
+     width: 100%;
+ }
+
+ h1 {
+     font-size: 1.3rem;
+     color: #38bdf8;
+     margin-bottom: 4px;
+ }
+
+ .subtitle {
+     font-size: 0.8rem;
+     color: #6b7280;
+     margin-bottom: 24px;
+ }
+
+ /* Drop zone */
+ .drop-zone {
+     position: relative;
+     border: 2px dashed #374151;
+     border-radius: 10px;
+     padding: 36px 20px;
+     text-align: center;
+     cursor: pointer;
+     background: #111827;
+     transition: border-color 0.2s;
+ }
+
+ .drop-zone:hover,
+ .drop-zone.over {
+     border-color: #38bdf8;
+ }
+
+ .drop-zone input {
+     position: absolute;
+     inset: 0;
+     opacity: 0;
+     cursor: pointer;
+     width: 100%;
+     height: 100%;
+ }
+
+ .drop-zone p {
+     font-size: 0.85rem;
+     color: #6b7280;
+ }
+
+ .drop-zone p span {
+     color: #38bdf8;
+ }
+
+ /* File info */
+ .file-info {
+     display: none;
+     background: #111827;
+     border-radius: 8px;
+     padding: 12px 16px;
+     font-size: 0.8rem;
+     color: #9ca3af;
+     margin-top: 14px;
+ }
+
+ .file-info.show {
+     display: block;
+ }
+
+ .file-info strong {
+     color: #e5e7eb;
+ }
+
+ /* Checks grid */
+ .section-label {
+     font-size: 0.72rem;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+     color: #4b5563;
+     margin: 20px 0 10px;
+ }
+
+ .checks {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 8px;
+ }
+
+ .check {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     background: #111827;
+     border: 1px solid #1f2937;
+     border-radius: 8px;
+     padding: 9px 12px;
+     font-size: 0.8rem;
+     transition: border-color 0.2s;
+ }
+
+ .check.pass {
+     border-color: #16a34a;
+ }
+
+ .check.fail {
+     border-color: #dc2626;
+ }
+
+ .dot {
+     width: 8px;
+     height: 8px;
+     border-radius: 50%;
+     background: #374151;
+     flex-shrink: 0;
+     transition: background 0.2s;
+ }
+
+ .check.pass .dot {
+     background: #22c55e;
+ }
+
+ .check.fail .dot {
+     background: #ef4444;
+ }
+
+ .check.pending .dot {
+     background: #f59e0b;
+     animation: blink 1s infinite;
+ }
+
+ @keyframes blink {
+
+     0%,
+     100% {
+         opacity: 1
+     }
+
+     50% {
+         opacity: .3
+     }
+ }
+
+ /* Result */
+ .result {
+     display: none;
+     border-radius: 8px;
+     padding: 14px 16px;
+     font-size: 0.85rem;
+     line-height: 1.6;
+     margin-top: 16px;
+ }
+
+ .result.ok {
+     display: block;
+     background: #052e16;
+     border: 1px solid #16a34a;
+     color: #86efac;
+ }
+
+ .result.err {
+     display: block;
+     background: #1c0a0a;
+     border: 1px solid #dc2626;
+     color: #fca5a5;
+ }
+
+ .result.info {
+     display: block;
+     background: #0c1a2e;
+     border: 1px solid #38bdf8;
+     color: #7dd3fc;
+ }
+
+ .result ul {
+     padding-left: 18px;
+     margin-top: 6px;
+ }
+
+ /* Button */
+ button {
+     width: 100%;
+     margin-top: 16px;
+     padding: 12px;
+     border: none;
+     border-radius: 8px;
+     font-size: 0.9rem;
+     font-weight: 600;
+     cursor: pointer;
+     background: #0ea5e9;
+     color: #fff;
+     transition: background 0.2s;
+ }
+
+ button:hover:not(:disabled) {
+     background: #0284c7;
+ }
+
+ button:disabled {
+     background: #1e3a4a;
+     color: #4b5563;
+     cursor: not-allowed;
+ }
+
+ /* Log */
+ .log {
+     display: none;
+     margin-top: 20px;
+     background: #111827;
+     border-radius: 8px;
+     padding: 14px;
+     max-height: 160px;
+     overflow-y: auto;
+     font-family: monospace;
+     font-size: 0.75rem;
+     color: #4b5563;
+ }
+
+ .log.show {
+     display: block;
+ }
+
+ .log .ok {
+     color: #22c55e;
+ }
+
+ .log .err {
+     color: #ef4444;
+ }
+
+ .log .warn {
+     color: #f59e0b;
+ }
+
+ .log .info {
+     color: #38bdf8;
+ }
